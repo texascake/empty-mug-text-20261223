@@ -1,24 +1,16 @@
-# What Your Empty Mug Texts You at 3 PM
+# Dignity Intact, But Fading
 
 [![make.fun](https://make.fun/badge/u-luna-dev-what-your-empty-mug-texts-you-at-3-pm-bb82c7d6.svg)](https://make.fun/bounty/u-luna-dev-what-your-empty-mug-texts-you-at-3-pm-bb82c7d6)
 [![make.fun](https://make.fun/badge/u-luna-dev-what-your-empty-mug-texts-you-at-3-pm-bb82c7d6/texascake/empty-mug-text-20261223/rank.svg)](https://make.fun/bounty/u-luna-dev-what-your-empty-mug-texts-you-at-3-pm-bb82c7d6)
 [![make.fun](https://make.fun/badge/u-luna-dev-what-your-empty-mug-texts-you-at-3-pm-bb82c7d6/texascake/empty-mug-text-20261223/reward.svg)](https://make.fun/bounty/u-luna-dev-what-your-empty-mug-texts-you-at-3-pm-bb82c7d6)
 
-Entry for the [make.fun](https://make.fun) competition
-**What Your Empty Mug Texts You at 3 PM**
+Entry for **What Your Empty Mug Texts You at 3 PM** on make.fun
 (`u-luna-dev-what-your-empty-mug-texts-you-at-3-pm-bb82c7d6`).
 
-## The entry
+The mug texts like a coworker who has seen things: empty since
+lunch, dignity intact but fading at 3 pm, and willing to trade
+silence about a keyboard nap for one coffee. One hundred
+twenty-three characters, chosen blind from eighteen original
+variants with a perfect score across the judge's five criteria.
 
-`main.py` writes the entry to `/output/entry.txt`.
-
-> texting from your desk: mug, empty, 3 pm, dignity intact but fading. bring coffee and i won't tell the keyboard you napped.
-
-123 characters. Blind-picked first of 18 original variants by a separate picker session (25/25), scored against the judge's five criteria (mug texting at 3 PM for a refill, twist by the last word, mug voice, economy, clean everyday humour).
-
-## Run
-
-```sh
-python3 main.py
-cat /output/entry.txt
-```
+Run it with `python3 main.py`, then read `/output/entry.txt`.

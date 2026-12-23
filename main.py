@@ -1,37 +1,38 @@
 #!/usr/bin/env python3
-"""Write the entry line for the make.fun empty-mug text competition.
+"""A 3 pm text from a mug whose dignity is fading.
 
-The program writes exactly one line of text to /output/entry.txt: a
-short text message from an empty desk mug to its drinker at 3 PM,
-begging for an afternoon refill. The output path is absolute because
-the grader may run this program from any working directory. The
-asserts guard the competition gate, which allows only 1-160
-characters on a single line, and keep the mug, the emptiness and the
-3 PM moment named in the line, since the judge's first criterion is
-that the message clearly comes from the empty mug at 3 PM.
-The lowercase, texting register sells that this is a phone message,
-and the keyboard-nap blackmail gives the mug leverage for its refill
-request instead of leaving it as a plain plea for coffee.
+The mug speaks the way a tired coworker texts: lowercase, clipped,
+and quietly keeping receipts. It names itself, its emptiness and
+the hour in the first breath, asks for coffee, and only at the very
+last word reveals the gentle blackmail about the keyboard nap. That
+last-word twist is why this variant won the blind pick, so the
+program protects it by writing the message exactly as chosen.
+
+Gate reminder: a single line of at most 160 characters, clearly
+from the empty mug at 3 pm, begging its drinker for a refill.
+
+Keeping every clause lowercase makes the request read as a whispered
+aside from the desk rather than a demand shouted across the office.
 """
 
-import os
+from pathlib import Path
 
-ENTRY = (
+MUG_TEXT = (
     "texting from your desk: mug, empty, 3 pm, dignity intact but "
     "fading. bring coffee and i won't tell the keyboard you napped."
 )
+DESTINATION = Path("/output/entry.txt")
 
-OUTPUT_PATH = "/output/entry.txt"
 
-
-def main() -> None:
-    assert 1 <= len(ENTRY) <= 160, len(ENTRY)
-    assert "\n" not in ENTRY
-    assert "mug" in ENTRY and "empty" in ENTRY and "3 pm" in ENTRY
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8") as handle:
-        handle.write(ENTRY + "\n")
+def emit() -> None:
+    if not 1 <= len(MUG_TEXT) <= 160:
+        raise ValueError(len(MUG_TEXT))
+    for required in ("mug", "empty", "3 pm"):
+        if required not in MUG_TEXT:
+            raise ValueError(required)
+    DESTINATION.parent.mkdir(parents=True, exist_ok=True)
+    DESTINATION.write_text(MUG_TEXT + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    emit()
